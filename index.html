@@ -3,163 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gizemli Bilmeceler</title>
+  <title>Karanlık Bilmeceler</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Special+Elite&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1b1f3a 0%, #0d0f1a 70%);
-      color: #f1f5f9;
+      font-family: 'Special Elite', monospace;
+      background: #050507;
+      color: #e2d9d9;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-    }
-    .card {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 20px;
-      padding: 32px 24px;
-      text-align: center;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
       position: relative;
+    }
+    /* Hareketli karanlık sis ve kan kırmızısı arka plan */
+    .bg-fog {
+      position: fixed; inset: -50%; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(120, 0, 0, 0.28), transparent 45%),
+        radial-gradient(circle at 75% 70%, rgba(70, 0, 15, 0.25), transparent 50%);
+      animation: fogMove 14s ease-in-out infinite alternate;
+    }
+    .vignette {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background: radial-gradient(circle, transparent 35%, rgba(0, 0, 0, 0.92) 100%);
+    }
+    .flash-overlay {
+      position: fixed; inset: 0; z-index: 50; pointer-events: none;
+      background: rgba(160, 0, 0, 0); transition: background 0.12s;
+    }
+    .flash-active { background: rgba(150, 0, 0, 0.65) !important; }
+
+    .card {
+      position: relative; z-index: 10; width: 100%; max-width: 460px;
+      background: rgba(12, 10, 13, 0.85);
+      border: 1px solid rgba(153, 27, 27, 0.45);
+      border-radius: 10px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.95), inset 0 0 25px rgba(127, 29, 29, 0.18);
     }
     .hidden { display: none; }
     h1 {
-      font-size: 1.8rem;
-      margin-bottom: 12px;
-      letter-spacing: 0.5px;
-      color: #e2e8f0;
+      font-family: 'Cinzel', serif;
+      font-size: 2rem; font-weight: 800;
+      color: #dc2626;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 0 0 14px rgba(220, 38, 38, 0.7), 0 0 30px rgba(127, 29, 29, 0.8);
+      margin-bottom: 14px;
+      animation: flicker 4.5s infinite;
     }
     .subtitle {
-      font-size: 0.95rem;
-      color: #94a3b8;
-      margin-bottom: 28px;
-      line-height: 1.5;
+      font-size: 0.95rem; color: #9ca3af;
+      margin-bottom: 30px; line-height: 1.6;
     }
     .progress {
-      font-size: 0.85rem;
-      color: #a78bfa;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 16px;
+      font-family: 'Cinzel', serif; font-size: 0.85rem;
+      color: #ef4444; letter-spacing: 3px;
+      margin-bottom: 18px; opacity: 0.85;
     }
     .riddle-text {
-      font-size: 1.15rem;
-      line-height: 1.65;
-      color: #f8fafc;
-      margin-bottom: 24px;
-      min-height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 1.15rem; line-height: 1.75; color: #f3f4f6;
+      margin-bottom: 26px; min-height: 90px;
+      display: flex; align-items: center; justify-content: center;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
     }
     input[type="text"] {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(15, 23, 42, 0.7);
-      color: #fff;
-      font-size: 1rem;
-      outline: none;
-      margin-bottom: 14px;
-      text-align: center;
-      transition: border-color 0.2s;
+      width: 100%; padding: 14px 16px; border-radius: 6px;
+      border: 1px solid rgba(185, 28, 28, 0.5);
+      background: rgba(5, 5, 8, 0.9);
+      color: #f8fafc; font-family: 'Special Elite', monospace;
+      font-size: 1rem; outline: none; margin-bottom: 16px; text-align: center;
+      transition: box-shadow 0.2s, border-color 0.2s;
     }
     input[type="text"]:focus {
-      border-color: #a78bfa;
+      border-color: #dc2626;
+      box-shadow: 0 0 14px rgba(220, 38, 38, 0.45);
     }
     button.primary {
-      width: 100%;
-      padding: 14px 20px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #7c3aed, #4f46e5);
-      color: #fff;
-      font-size: 1.05rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s, opacity 0.2s;
+      width: 100%; padding: 15px 20px; border: 1px solid #991b1b;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #7f1d1d 0%, #450a0a 100%);
+      color: #fecaca; font-family: 'Cinzel', serif;
+      font-size: 1.05rem; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; cursor: pointer;
+      box-shadow: 0 0 18px rgba(153, 27, 27, 0.4);
+      transition: transform 0.15s, box-shadow 0.2s;
     }
-    button.primary:active { transform: scale(0.98); }
+    button.primary:hover { box-shadow: 0 0 26px rgba(220, 38, 38, 0.75); }
+    button.primary:active { transform: scale(0.97); }
     .error-msg {
-      color: #f87171;
-      font-size: 0.9rem;
-      min-height: 22px;
-      margin-top: 10px;
+      color: #ef4444; font-size: 0.9rem; min-height: 22px; margin-top: 12px;
+      text-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
     }
     .sound-btn {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #cbd5e1;
-      border-radius: 50%;
-      width: 42px;
-      height: 42px;
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
+      position: fixed; top: 16px; right: 16px; z-index: 20;
+      background: rgba(20, 10, 12, 0.8);
+      border: 1px solid rgba(185, 28, 28, 0.5);
+      color: #fca5a5; border-radius: 50%; width: 42px; height: 42px;
+      font-size: 1.1rem; cursor: pointer; display: none;
+      align-items: center; justify-content: center;
     }
     .reward-btn {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 15px 28px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1.05rem;
+      display: inline-block; margin-top: 14px; padding: 15px 28px;
+      border-radius: 6px; border: 1px solid #dc2626;
+      background: linear-gradient(180deg, #991b1b, #450a0a);
+      color: #fff; text-decoration: none; font-family: 'Cinzel', serif;
+      font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      box-shadow: 0 0 22px rgba(220, 38, 38, 0.6);
     }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
+    @keyframes fogMove {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(4%, -4%) scale(1.12); }
     }
-    .shake { animation: shake 0.3s ease; }
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+      20%, 24%, 55% { opacity: 0.45; }
+    }
+    @keyframes glitchShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-8px, 3px) skewX(3deg); }
+      40% { transform: translate(8px, -3px) skewX(-3deg); }
+      60% { transform: translate(-5px, -2px); }
+      80% { transform: translate(5px, 2px); }
+    }
+    .glitch { animation: glitchShake 0.35s ease; }
   </style>
 </head>
 <body>
-
+  <div class="bg-fog"></div>
+  <div class="vignette"></div>
+  <div id="flashOverlay" class="flash-overlay"></div>
   <button id="soundToggle" class="sound-btn" title="Sesi Aç/Kapat">🔊</button>
 
-  <!-- 1. GİRİŞ EKRANI -->
   <div id="startScreen" class="card">
-    <h1>Gizemli Bilmeceler</h1>
-    <p class="subtitle">Tüm bilmeceleri sırayla çöz, finaldeki sürprize ulaş.</p>
+    <h1>Karanlık Kapı</h1>
+    <p class="subtitle">İçeri adım attığında geri dönüş yoktur. Tüm bilmeceleri çöz ve ödülünü al...</p>
     <button id="startBtn" class="primary">Oyuna Başla</button>
   </div>
 
-  <!-- 2. BİLMECE EKRANI -->
   <div id="gameScreen" class="card hidden">
     <div id="progress" class="progress">BİLMECE 1 / 10</div>
     <div id="riddleText" class="riddle-text"></div>
-    <input type="text" id="answerInput" placeholder="Cevabını buraya yaz..." autocomplete="off" />
-    <button id="submitBtn" class="primary">İleri</button>
+    <input type="text" id="answerInput" placeholder="Cevabını fısılda..." autocomplete="off" />
+    <button id="submitBtn" class="primary">İlerle</button>
     <div id="errorMsg" class="error-msg"></div>
   </div>
 
-  <!-- 3. FİNAL / HEDİYE EKRANI -->
   <div id="winScreen" class="card hidden">
-    <h1>Tebrikler!</h1>
-    <p class="subtitle">Tüm bilmeceleri çözdün. Hediyen seni bekliyor:</p>
-    <a id="rewardLink" class="reward-btn" href="#" target="_blank" rel="noopener">Hediyeni Al</a>
+    <h1>Kurtuldun...</h1>
+    <p class="subtitle">Karanlığı aştın. Hak ettiğin ödül aşağıda seni bekliyor:</p>
+    <a id="rewardLink" class="reward-btn" href="#" target="_blank" rel="noopener">Ödülü Al</a>
   </div>
 
   <script>
-    // =========================================================
-    // 1. BURAYI DÜZENLE: BİLMECELER VE KABUL EDİLEN CEVAPLAR
-    // Her bilmece için birden fazla doğru cevap yazabilirsin.
-    // =========================================================
+    // 1. BİLMECELER VE CEVAPLAR
     const bilmeceler = [
       { soru: "Sadece karanlıkta görünürüm, ışık gelince kaybolurum. Ben neyim?", cevaplar: ["gölge", "gölgem"] },
       { soru: "Ne kadar çok alırsan, o kadar büyür. Bu nedir?", cevaplar: ["çukur", "delik"] },
@@ -173,16 +175,21 @@
       { soru: "İki yüzü vardır ama başı yoktur, zamanı gösterir ama konuşmaz.", cevaplar: ["saat"] }
     ];
 
-    // =========================================================
-    // 2. BURAYI DÜZENLE: FİNALDE AÇILACAK HEDİYE / KUPON LİNKİ
-    // =========================================================
+    // 2. FİNALDE AÇILACAK HEDİYE LİNKİ
     const HEDIYE_LINKI = "https://ornek-hediye-linkin.com";
 
-    // --- OYUN MANTIĞI ---
-    let currentIndex = 0;
+    const hataMesajlari = [
+      "Yanlış... Karanlık bunu kabul etmiyor.",
+      "Hatalı cevap. Seni izliyor...",
+      "Tekrar dene. Zaman daralıyor...",
+      "Yanlış fısıldadın."
+    ];
+
+    let currentIndex = 0, typeTimer = null;
     const startScreen = document.getElementById("startScreen");
     const gameScreen = document.getElementById("gameScreen");
     const winScreen = document.getElementById("winScreen");
+    const flashOverlay = document.getElementById("flashOverlay");
     const progressEl = document.getElementById("progress");
     const riddleTextEl = document.getElementById("riddleText");
     const answerInput = document.getElementById("answerInput");
@@ -191,17 +198,29 @@
 
     document.getElementById("rewardLink").href = HEDIYE_LINKI;
 
-    // Türkçe büyük/küçük harf ve boşluk temizleyici
-    function temizle(metin) {
-      return metin
-        .trim()
-        .toLocaleLowerCase("tr-TR")
-        .replace(/\s+/g, " ");
+    function temizle(m) { return m.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " "); }
+
+    function korkuEfekti(hedef) {
+      flashOverlay.classList.add("flash-active");
+      setTimeout(() => flashOverlay.classList.remove("flash-active"), 160);
+      hedef.classList.remove("glitch");
+      void hedef.offsetWidth;
+      hedef.classList.add("glitch");
+    }
+
+    function daktiloYaz(metin) {
+      clearInterval(typeTimer);
+      riddleTextEl.textContent = "";
+      let i = 0;
+      typeTimer = setInterval(() => {
+        riddleTextEl.textContent += metin.charAt(i++);
+        if (i >= metin.length) clearInterval(typeTimer);
+      }, 32);
     }
 
     function bilmeceGoster() {
       progressEl.textContent = `BİLMECE ${currentIndex + 1} / ${bilmeceler.length}`;
-      riddleTextEl.textContent = bilmeceler[currentIndex].soru;
+      daktiloYaz(bilmeceler[currentIndex].soru);
       answerInput.value = "";
       errorMsg.textContent = "";
       answerInput.focus();
@@ -210,9 +229,8 @@
     function cevabiKontrolEt() {
       const girilen = temizle(answerInput.value);
       const dogrular = bilmeceler[currentIndex].cevaplar.map(temizle);
-
       if (dogrular.includes(girilen)) {
-        calBasariSesi();
+        calGecisSesi();
         currentIndex++;
         if (currentIndex < bilmeceler.length) {
           bilmeceGoster();
@@ -221,100 +239,506 @@
           winScreen.classList.remove("hidden");
         }
       } else {
-        errorMsg.textContent = "Yanlış cevap, tekrar dene.";
-        gameScreen.classList.remove("shake");
-        void gameScreen.offsetWidth;
-        gameScreen.classList.add("shake");
+        calHataSesi();
+        korkuEfekti(gameScreen);
+        errorMsg.textContent = hataMesajlari[Math.floor(Math.random() * hataMesajlari.length)];
       }
     }
 
     document.getElementById("startBtn").addEventListener("click", () => {
-      startScreen.classList.add("hidden");
-      gameScreen.classList.remove("hidden");
-      soundToggle.style.display = "flex";
-      baslatFonMuzigi();
-      bilmeceGoster();
+      baslatKorkuMuzigi();
+      calBaslangicVurusu();
+      korkuEfekti(startScreen);
+      setTimeout(() => {
+        startScreen.classList.add("hidden");
+        gameScreen.classList.remove("hidden");
+        soundToggle.style.display = "flex";
+        bilmeceGoster();
+      }, 420);
     });
 
     document.getElementById("submitBtn").addEventListener("click", cevabiKontrolEt);
-    answerInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") cevabiKontrolEt();
-    });
+    answerInput.addEventListener("keydown", (e) => { if (e.key === "Enter") cevabiKontrolEt(); });
 
-    // --- KODLA ÜRETİLEN GİZEMLİ FON MÜZİĞİ
-    let audioCtx = null;
-    let masterGain = null;
-    let isMuted = false;
-    let melodyTimer = null;
+    // --- KORKU SES MOTORU (Web Audio API) ---
+    let audioCtx = null, masterGain = null, isMuted = false;
 
-    function baslatFonMuzigi() {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AudioContext();
+    function baslatKorkuMuzigi() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
       masterGain = audioCtx.createGain();
-      masterGain.gain.value = 0.14;
+      masterGain.gain.value = 0.22;
       masterGain.connect(audioCtx.destination);
 
-      [73.42, 110.0].forEach((freq) => {
+      // Derin ve uyumsuz korku uğultusu
+      [46.25, 49.0, 69.3].forEach((freq) => {
         const osc = audioCtx.createOscillator();
         const filter = audioCtx.createBiquadFilter();
         const gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.value = freq;
-        filter.type = "lowpass";
-        filter.frequency.value = 220;
-        gain.gain.value = 0.25;
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(masterGain);
+        osc.type = "sawtooth"; osc.frequency.value = freq;
+        filter.type = "lowpass"; filter.frequency.value = 140;
+        gain.gain.value = 0.16;
+        osc.connect(filter); filter.connect(gain); gain.connect(masterGain);
         osc.start();
       });
 
-      const notalar = [293.66, 329.63, 349.23, 440.0, 523.25, 440.0, 349.23, 329.63];
-      let step = 0;
-
-      function notaCal() {
+      // Yavaş kalp atışı
+      function kalpAtisi() {
         if (!audioCtx || isMuted) return;
+        [0, 0.24].forEach((delay, idx) => {
+          const now = audioCtx.currentTime + delay;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(idx === 0 ? 68 : 54, now);
+          osc.frequency.exponentialRampToValueAtTime(28, now + 0.18);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.7, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain); gain.connect(masterGain);
+          osc.start(now); osc.stop(now + 0.24);
+        });
+      }
+      kalpAtisi();
+      setInterval(kalpAtisi, 2100);
+
+      // Rastgele tekinsiz tiz fısıltı/çan notaları
+      const urkutucuNotalar = [554.37, 587.33, 622.25, 830.61, 880.0];
+      setInterval(() => {
+        if (!audioCtx || isMuted || Math.random() > 0.65) return;
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = "sine";
-        osc.frequency.value = notalar[step % notalar.length];
+        osc.frequency.value = urkutucuNotalar[Math.floor(Math.random() * urkutucuNotalar.length)];
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.35, now + 0.4);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 3.2);
-        osc.connect(gain);
-        gain.connect(masterGain);
-        osc.start(now);
-        osc.stop(now + 3.3);
-        step++;
-      }
-
-      notaCal();
-      melodyTimer = setInterval(notaCal, 2600);
+        gain.gain.exponentialRampToValueAtTime(0.12, now + 0.6);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 3.5);
+        osc.connect(gain); gain.connect(masterGain);
+        osc.start(now); osc.stop(now + 3.6);
+      }, 3200);
     }
 
-    function calBasariSesi() {
+    function calBaslangicVurusu() {
       if (!audioCtx || isMuted) return;
       const now = audioCtx.currentTime;
-      [587.33, 880.0].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(130, now);
+      osc.frequency.exponentialRampToValueAtTime(32, now + 1.1);
+      gain.gain.setValueAtTime(0.75, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.3);
+      osc.connect(gain); gain.connect(masterGain);
+      osc.start(now); osc.stop(now + 1.35);
+    }
+
+    function calHataSesi() {
+      if (!audioCtx || isMuted) return;
+      const now = audioCtx.currentTime;
+      [110, 117].forEach((f) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.001, now + i * 0.12);
-        gain.gain.exponentialRampToValueAtTime(0.4, now + i * 0.12 + 0.05);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.5);
-        osc.connect(gain);
-        gain.connect(masterGain);
-        osc.start(now + i * 0.12);
-        osc.stop(now + i * 0.12 + 0.55);
+        osc.type = "sawtooth"; osc.frequency.value = f;
+        gain.gain.setValueAtTime(0.35, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.connect(gain); gain.connect(masterGain);
+        osc.start(now); osc.stop(now + 0.48);
+      });
+    }
+
+    function calGecisSesi() {
+      if (!audioCtx || isMuted) return;
+      const now = audioCtx.currentTime;
+      [329.63, 493.88].forEach((f, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle"; osc.frequency.value = f;
+        gain.gain.setValueAtTime(0.001, now + i * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.3, now + i * 0.14 + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.7);
+        osc.connect(gain); gain.connect(masterGain);
+        osc.start(now + i * 0.14); osc.stop(now + i * 0.14 + 0.75);
       });
     }
 
     soundToggle.addEventListener("click", () => {
       if (!audioCtx) return;
       isMuted = !isMuted;
-      masterGain.gain.value = isMuted ? 0 : 0.14;
+      masterGain.gain.value = isMuted ? 0 : 0.22;
+      soundToggle.textContent = isMuted ? "🔇" : "🔊";
+    });
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karanlık Bilmeceler</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Special Elite', monospace;
+      background: #050507;
+      color: #e2d9d9;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    /* Hareketli karanlık sis ve kan kırmızısı arka plan */
+    .bg-fog {
+      position: fixed; inset: -50%; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(120, 0, 0, 0.28), transparent 45%),
+        radial-gradient(circle at 75% 70%, rgba(70, 0, 15, 0.25), transparent 50%);
+      animation: fogMove 14s ease-in-out infinite alternate;
+    }
+    .vignette {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background: radial-gradient(circle, transparent 35%, rgba(0, 0, 0, 0.92) 100%);
+    }
+    .flash-overlay {
+      position: fixed; inset: 0; z-index: 50; pointer-events: none;
+      background: rgba(160, 0, 0, 0); transition: background 0.12s;
+    }
+    .flash-active { background: rgba(150, 0, 0, 0.65) !important; }
+
+    .card {
+      position: relative; z-index: 10; width: 100%; max-width: 460px;
+      background: rgba(12, 10, 13, 0.85);
+      border: 1px solid rgba(153, 27, 27, 0.45);
+      border-radius: 10px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.95), inset 0 0 25px rgba(127, 29, 29, 0.18);
+    }
+    .hidden { display: none; }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem; font-weight: 800;
+      color: #dc2626;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 0 0 14px rgba(220, 38, 38, 0.7), 0 0 30px rgba(127, 29, 29, 0.8);
+      margin-bottom: 14px;
+      animation: flicker 4.5s infinite;
+    }
+    .subtitle {
+      font-size: 0.95rem; color: #9ca3af;
+      margin-bottom: 30px; line-height: 1.6;
+    }
+    .progress {
+      font-family: 'Cinzel', serif; font-size: 0.85rem;
+      color: #ef4444; letter-spacing: 3px;
+      margin-bottom: 18px; opacity: 0.85;
+    }
+    .riddle-text {
+      font-size: 1.15rem; line-height: 1.75; color: #f3f4f6;
+      margin-bottom: 26px; min-height: 90px;
+      display: flex; align-items: center; justify-content: center;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+    input[type="text"] {
+      width: 100%; padding: 14px 16px; border-radius: 6px;
+      border: 1px solid rgba(185, 28, 28, 0.5);
+      background: rgba(5, 5, 8, 0.9);
+      color: #f8fafc; font-family: 'Special Elite', monospace;
+      font-size: 1rem; outline: none; margin-bottom: 16px; text-align: center;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    input[type="text"]:focus {
+      border-color: #dc2626;
+      box-shadow: 0 0 14px rgba(220, 38, 38, 0.45);
+    }
+    button.primary {
+      width: 100%; padding: 15px 20px; border: 1px solid #991b1b;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #7f1d1d 0%, #450a0a 100%);
+      color: #fecaca; font-family: 'Cinzel', serif;
+      font-size: 1.05rem; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; cursor: pointer;
+      box-shadow: 0 0 18px rgba(153, 27, 27, 0.4);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    button.primary:hover { box-shadow: 0 0 26px rgba(220, 38, 38, 0.75); }
+    button.primary:active { transform: scale(0.97); }
+    .error-msg {
+      color: #ef4444; font-size: 0.9rem; min-height: 22px; margin-top: 12px;
+      text-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+    }
+    .sound-btn {
+      position: fixed; top: 16px; right: 16px; z-index: 20;
+      background: rgba(20, 10, 12, 0.8);
+      border: 1px solid rgba(185, 28, 28, 0.5);
+      color: #fca5a5; border-radius: 50%; width: 42px; height: 42px;
+      font-size: 1.1rem; cursor: pointer; display: none;
+      align-items: center; justify-content: center;
+    }
+    .reward-btn {
+      display: inline-block; margin-top: 14px; padding: 15px 28px;
+      border-radius: 6px; border: 1px solid #dc2626;
+      background: linear-gradient(180deg, #991b1b, #450a0a);
+      color: #fff; text-decoration: none; font-family: 'Cinzel', serif;
+      font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      box-shadow: 0 0 22px rgba(220, 38, 38, 0.6);
+    }
+    @keyframes fogMove {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(4%, -4%) scale(1.12); }
+    }
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+      20%, 24%, 55% { opacity: 0.45; }
+    }
+    @keyframes glitchShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-8px, 3px) skewX(3deg); }
+      40% { transform: translate(8px, -3px) skewX(-3deg); }
+      60% { transform: translate(-5px, -2px); }
+      80% { transform: translate(5px, 2px); }
+    }
+    .glitch { animation: glitchShake 0.35s ease; }
+  </style>
+</head>
+<body>
+  <div class="bg-fog"></div>
+  <div class="vignette"></div>
+  <div id="flashOverlay" class="flash-overlay"></div>
+  <button id="soundToggle" class="sound-btn" title="Sesi Aç/Kapat">🔊</button>
+
+  <div id="startScreen" class="card">
+    <h1>Karanlık Kapı</h1>
+    <p class="subtitle">İçeri adım attığında geri dönüş yoktur. Tüm bilmeceleri çöz ve ödülünü al...</p>
+    <button id="startBtn" class="primary">Oyuna Başla</button>
+  </div>
+
+  <div id="gameScreen" class="card hidden">
+    <div id="progress" class="progress">BİLMECE 1 / 10</div>
+    <div id="riddleText" class="riddle-text"></div>
+    <input type="text" id="answerInput" placeholder="Cevabını fısılda..." autocomplete="off" />
+    <button id="submitBtn" class="primary">İlerle</button>
+    <div id="errorMsg" class="error-msg"></div>
+  </div>
+
+  <div id="winScreen" class="card hidden">
+    <h1>Kurtuldun...</h1>
+    <p class="subtitle">Karanlığı aştın. Hak ettiğin ödül aşağıda seni bekliyor:</p>
+    <a id="rewardLink" class="reward-btn" href="#" target="_blank" rel="noopener">Ödülü Al</a>
+  </div>
+
+  <script>
+    // 1. BİLMECELER VE CEVAPLAR
+    const bilmeceler = [
+      { soru: "Sadece karanlıkta görünürüm, ışık gelince kaybolurum. Ben neyim?", cevaplar: ["gölge", "gölgem"] },
+      { soru: "Ne kadar çok alırsan, o kadar büyür. Bu nedir?", cevaplar: ["çukur", "delik"] },
+      { soru: "Ağzı yok ama konuşur, kulağı yok ama duyar. Rüzgarla canlanır.", cevaplar: ["yankı", "eko"] },
+      { soru: "Şehirleri var ama evi yok, dağları var ama ağacı yok, suyu var ama balığı yok.", cevaplar: ["harita"] },
+      { soru: "Kırılmadan kullanılamayan şey nedir?", cevaplar: ["yumurta"] },
+      { soru: "Her zaman önünde ama asla göremezsin.", cevaplar: ["gelecek"] },
+      { soru: "Anahtarı var ama kapı açmaz, tuşu var ama kilit açmaz.", cevaplar: ["piyano", "klavye"] },
+      { soru: "Ne kadar kurutursa o kadar ıslanır.", cevaplar: ["havlu"] },
+      { soru: "Bir kez söylersen kırılır.", cevaplar: ["sessizlik", "sır"] },
+      { soru: "İki yüzü vardır ama başı yoktur, zamanı gösterir ama konuşmaz.", cevaplar: ["saat"] }
+    ];
+
+    // 2. FİNALDE AÇILACAK HEDİYE LİNKİ
+    const HEDIYE_LINKI = "https://ornek-hediye-linkin.com";
+
+    const hataMesajlari = [
+      "Yanlış... Karanlık bunu kabul etmiyor.",
+      "Hatalı cevap. Seni izliyor...",
+      "Tekrar dene. Zaman daralıyor...",
+      "Yanlış fısıldadın."
+    ];
+
+    let currentIndex = 0, typeTimer = null;
+    const startScreen = document.getElementById("startScreen");
+    const gameScreen = document.getElementById("gameScreen");
+    const winScreen = document.getElementById("winScreen");
+    const flashOverlay = document.getElementById("flashOverlay");
+    const progressEl = document.getElementById("progress");
+    const riddleTextEl = document.getElementById("riddleText");
+    const answerInput = document.getElementById("answerInput");
+    const errorMsg = document.getElementById("errorMsg");
+    const soundToggle = document.getElementById("soundToggle");
+
+    document.getElementById("rewardLink").href = HEDIYE_LINKI;
+
+    function temizle(m) { return m.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " "); }
+
+    function korkuEfekti(hedef) {
+      flashOverlay.classList.add("flash-active");
+      setTimeout(() => flashOverlay.classList.remove("flash-active"), 160);
+      hedef.classList.remove("glitch");
+      void hedef.offsetWidth;
+      hedef.classList.add("glitch");
+    }
+
+    function daktiloYaz(metin) {
+      clearInterval(typeTimer);
+      riddleTextEl.textContent = "";
+      let i = 0;
+      typeTimer = setInterval(() => {
+        riddleTextEl.textContent += metin.charAt(i++);
+        if (i >= metin.length) clearInterval(typeTimer);
+      }, 32);
+    }
+
+    function bilmeceGoster() {
+      progressEl.textContent = `BİLMECE ${currentIndex + 1} / ${bilmeceler.length}`;
+      daktiloYaz(bilmeceler[currentIndex].soru);
+      answerInput.value = "";
+      errorMsg.textContent = "";
+      answerInput.focus();
+    }
+
+    function cevabiKontrolEt() {
+      const girilen = temizle(answerInput.value);
+      const dogrular = bilmeceler[currentIndex].cevaplar.map(temizle);
+      if (dogrular.includes(girilen)) {
+        calGecisSesi();
+        currentIndex++;
+        if (currentIndex < bilmeceler.length) {
+          bilmeceGoster();
+        } else {
+          gameScreen.classList.add("hidden");
+          winScreen.classList.remove("hidden");
+        }
+      } else {
+        calHataSesi();
+        korkuEfekti(gameScreen);
+        errorMsg.textContent = hataMesajlari[Math.floor(Math.random() * hataMesajlari.length)];
+      }
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      baslatKorkuMuzigi();
+      calBaslangicVurusu();
+      korkuEfekti(startScreen);
+      setTimeout(() => {
+        startScreen.classList.add("hidden");
+        gameScreen.classList.remove("hidden");
+        soundToggle.style.display = "flex";
+        bilmeceGoster();
+      }, 420);
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", cevabiKontrolEt);
+    answerInput.addEventListener("keydown", (e) => { if (e.key === "Enter") cevabiKontrolEt(); });
+
+    // --- KORKU SES MOTORU (Web Audio API) ---
+    let audioCtx = null, masterGain = null, isMuted = false;
+
+    function baslatKorkuMuzigi() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.22;
+      masterGain.connect(audioCtx.destination);
+
+      // Derin ve uyumsuz korku uğultusu
+      [46.25, 49.0, 69.3].forEach((freq) => {
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+        osc.type = "sawtooth"; osc.frequency.value = freq;
+        filter.type = "lowpass"; filter.frequency.value = 140;
+        gain.gain.value = 0.16;
+        osc.connect(filter); filter.connect(gain); gain.connect(masterGain);
+        osc.start();
+      });
+
+      // Yavaş kalp atışı
+      function kalpAtisi() {
+        if (!audioCtx || isMuted) return;
+        [0, 0.24].forEach((delay, idx) => {
+          const now = audioCtx.currentTime + delay;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(idx === 0 ? 68 : 54, now);
+          osc.frequency.exponentialRampToValueAtTime(28, now + 0.18);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.7, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain); gain.connect(masterGain);
+          osc.start(now); osc.stop(now + 0.24);
+        });
+      }
+      kalpAtisi();
+      setInterval(kalpAtisi, 2100);
+
+      // Rastgele tekinsiz tiz fısıltı/çan notaları
+      const urkutucuNotalar = [554.37, 587.33, 622.25, 830.61, 880.0];
+      setInterval(() => {
+        if (!audioCtx || isMuted || Math.random() > 0.65) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = urkutucuNotalar[Math.floor(Math.random() * urkutucuNotalar.length)];
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.12, now + 0.6);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 3.5);
+        osc.connect(gain); gain.connect(masterGain);
+        osc.start(now); osc.stop(now + 3.6);
+      }, 3200);
+    }
+
+    function calBaslangicVurusu() {
+      if (!audioCtx || isMuted) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(130, now);
+      osc.frequency.exponentialRampToValueAtTime(32, now + 1.1);
+      gain.gain.setValueAtTime(0.75, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.3);
+      osc.connect(gain); gain.connect(masterGain);
+      osc.start(now); osc.stop(now + 1.35);
+    }
+
+    function calHataSesi() {
+      if (!audioCtx || isMuted) return;
+      const now = audioCtx.currentTime;
+      [110, 117].forEach((f) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sawtooth"; osc.frequency.value = f;
+        gain.gain.setValueAtTime(0.35, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.connect(gain); gain.connect(masterGain);
+        osc.start(now); osc.stop(now + 0.48);
+      });
+    }
+
+    function calGecisSesi() {
+      if (!audioCtx || isMuted) return;
+      const now = audioCtx.currentTime;
+      [329.63, 493.88].forEach((f, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle"; osc.frequency.value = f;
+        gain.gain.setValueAtTime(0.001, now + i * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.3, now + i * 0.14 + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.7);
+        osc.connect(gain); gain.connect(masterGain);
+        osc.start(now + i * 0.14); osc.stop(now + i * 0.14 + 0.75);
+      });
+    }
+
+    soundToggle.addEventListener("click", () => {
+      if (!audioCtx) return;
+      isMuted = !isMuted;
+      masterGain.gain.value = isMuted ? 0 : 0.22;
       soundToggle.textContent = isMuted ? "🔇" : "🔊";
     });
   </script>
